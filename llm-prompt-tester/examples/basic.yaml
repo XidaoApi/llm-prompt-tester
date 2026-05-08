@@ -1,0 +1,93 @@
+# Example: Basic Prompt Comparison
+# Run with: llm-prompt-test run examples/basic.yaml
+
+name: "Basic Prompt Comparison"
+description: "Compare simple prompts across providers to verify baseline behavior"
+
+providers:
+  - name: xidao
+    base_url: https://api.global.xidao.online/v1
+    api_key: ${XIDAO_API_KEY}
+    models:
+      - claude-4.7-sonnet
+      - gpt-5.5-mini
+      - deepseek-v4
+
+  - name: openai
+    base_url: https://api.openai.com/v1
+    api_key: ${OPENAI_API_KEY}
+    models:
+      - gpt-5.5-mini
+
+tests:
+  - name: "Factual question"
+    prompt: "What is the capital of France? Answer in one word."
+    expected_contains: ["Paris"]
+    max_tokens: 50
+    evaluation:
+      criteria:
+        - name: accuracy
+          weight: 0.7
+          description: "Answer is factually correct"
+        - name: conciseness
+          weight: 0.3
+          description: "Answer is brief as requested"
+
+  - name: "Code generation"
+    prompt: "Write a Python function `is_palindrome(s)` that checks if a string is a palindrome. Return only the function, no explanation."
+    expected_contains: ["def is_palindrome"]
+    max_tokens: 300
+    evaluation:
+      criteria:
+        - name: correctness
+          weight: 0.5
+          description: "Function correctly identifies palindromes"
+        - name: efficiency
+          weight: 0.3
+          description: "Uses reasonable approach (not brute force)"
+        - name: style
+          weight: 0.2
+          description: "Clean Python style, proper naming"
+
+  - name: "JSON output"
+    system: "You are a helpful assistant that always responds in valid JSON."
+    prompt: "List 3 popular Python web frameworks with their GitHub star counts. Return as JSON array."
+    expected_contains: ["[", "]", "flask"]
+    max_tokens: 300
+    evaluation:
+      criteria:
+        - name: format
+          weight: 0.4
+          description: "Response is valid JSON array"
+        - name: accuracy
+          weight: 0.4
+          description: "Lists real, popular frameworks"
+        - name: completeness
+          weight: 0.2
+          description: "Lists exactly 3 frameworks as requested"
+
+  - name: "Multi-language"
+    prompt: "Translate 'Hello, how are you?' to Japanese, Korean, and Thai. One translation per line."
+    expected_contains: []
+    max_tokens: 200
+    evaluation:
+      criteria:
+        - name: accuracy
+          weight: 0.6
+          description: "Translations are correct"
+        - name: format
+          weight: 0.4
+          description: "One translation per line, clearly labeled"
+
+  - name: "Reasoning"
+    prompt: "A farmer has 17 sheep. All but 9 die. How many are left? Think step by step."
+    expected_contains: ["9"]
+    max_tokens: 300
+    evaluation:
+      criteria:
+        - name: correctness
+          weight: 0.5
+          description: "Answers 9 sheep remaining"
+        - name: reasoning
+          weight: 0.5
+          description: "Shows clear step-by-step thinking"

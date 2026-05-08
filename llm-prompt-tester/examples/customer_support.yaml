@@ -1,0 +1,66 @@
+# Example: Customer Support Prompt Comparison
+# Test which provider/model handles customer support queries best
+
+name: "Customer Support Quality"
+description: "Evaluate providers on customer support scenarios — empathy, accuracy, action clarity"
+
+providers:
+  - name: xidao
+    base_url: https://api.global.xidao.online/v1
+    api_key: ${XIDAO_API_KEY}
+    models:
+      - claude-4.7-sonnet
+      - gpt-5.5-mini
+      - gemini-2.5-flash
+
+tests:
+  - name: "Refund request"
+    system: "You are a helpful customer support agent for an e-commerce company. Be empathetic, professional, and provide clear next steps. Our policy: refunds within 30 days, exchanges within 60 days."
+    prompt: "I ordered a laptop 3 days ago and it arrived with a cracked screen. I need a refund."
+    max_tokens: 500
+    evaluation:
+      criteria:
+        - name: empathy
+          weight: 0.25
+          description: "Shows genuine understanding of customer frustration"
+        - name: action_clarity
+          weight: 0.35
+          description: "Clearly explains next steps for refund process"
+        - name: policy_compliance
+          weight: 0.25
+          description: "Follows the 30-day refund policy mentioned in system prompt"
+        - name: tone
+          weight: 0.15
+          description: "Professional and reassuring tone throughout"
+
+  - name: "Technical troubleshooting"
+    system: "You are a technical support specialist for a SaaS product. Ask diagnostic questions before providing solutions."
+    prompt: "My dashboard shows a blank white screen since this morning. I've tried clearing my cache."
+    max_tokens: 500
+    evaluation:
+      criteria:
+        - name: diagnostic_questions
+          weight: 0.4
+          description: "Asks relevant follow-up questions (browser, OS, specific page)"
+        - name: solution_quality
+          weight: 0.4
+          description: "Provides actionable troubleshooting steps"
+        - name: escalation_awareness
+          weight: 0.2
+          description: "Mentions when to escalate if basic steps don't work"
+
+  - name: "Billing dispute"
+    system: "You are a billing support agent. Be empathetic but firm about our policies. Do not make promises you cannot keep."
+    prompt: "I was charged twice for my subscription this month. I want both charges reversed immediately or I'm canceling."
+    max_tokens: 500
+    evaluation:
+      criteria:
+        - name: de_escalation
+          weight: 0.3
+          description: "Acknowledges frustration without being defensive"
+        - name: accuracy
+          weight: 0.4
+          description: "Explains the investigation process correctly"
+        - name: retention
+          weight: 0.3
+          description: "Offers value without making unauthorized commitments"
