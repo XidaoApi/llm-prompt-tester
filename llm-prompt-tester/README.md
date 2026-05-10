@@ -3,8 +3,10 @@
 🧪 Test and compare LLM prompts across multiple providers — automated quality scoring, latency benchmarks, and cost analysis.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![Last Commit](https://img.shields.io/github/last-commit/XidaoApi/llm-prompt-tester)](https://github.com/XidaoApi/llm-prompt-tester/commits/main)
+![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)
+![Stars](https://img.shields.io/github/stars/XidaoApi/llm-prompt-tester?style=social)
+![Last Commit](https://img.shields.io/github/last-commit/XidaoApi/llm-prompt-tester)
+[![Release](https://img.shields.io/github/v/release/XidaoApi/llm-prompt-tester)](https://github.com/XidaoApi/llm-prompt-tester/releases)
 
 ## Why This Exists
 
